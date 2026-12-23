@@ -45,28 +45,28 @@ export class Home implements OnInit, OnDestroy {
       description:
         'San Marzano tomatoes, fior di latte mozzarella, spicy salami, fresh basil, extra-virgin olive oil.',
       price: '28 DT',
-      image: '/images/pizzas/diavola.png',
+      image: 'images/pizzas/diavola.png',
     },
     {
       name: 'Bufalina',
       description:
         'San Marzano tomatoes, mozzarella di bufala, fresh basil, extra-virgin olive oil.',
       price: '30 DT',
-      image: '/images/pizzas/bufalina.png',
+      image: 'images/pizzas/bufalina.png',
     },
     {
       name: 'Ortolana',
       description:
         'San Marzano tomatoes, fior di latte mozzarella, grilled zucchini, eggplant, bell peppers, fresh basil, extra-virgin olive oil.',
       price: '27 DT',
-      image: '/images/pizzas/ortolana.png',
+      image: 'images/pizzas/ortolana.png',
     },
     {
       name: 'Pistacchio',
       description:
         'Fior di latte mozzarella, mortadella, stracciatella cheese, crushed pistachios, fresh basil, extra-virgin olive oil.',
       price: '45 DT',
-      image: '/images/pizzas/pistacchio.png',
+      image: 'images/pizzas/pistacchio.png',
     },
   ];
 
@@ -75,7 +75,7 @@ export class Home implements OnInit, OnDestroy {
       name: 'Napoli à Deux',
       description:
         '1 Margherita pizza, 1 Diavola pizza, 2 lemonades (Limonata maison)',
-      image: '/images/pizzas/napoli-a-deux.png',
+      image: 'images/pizzas/napoli-a-deux.png',
       oldPrice: '64 DT',
       newPrice: '50 DT',
     },
@@ -83,7 +83,7 @@ export class Home implements OnInit, OnDestroy {
       name: 'La Tavola in Famiglia',
       description:
         '1 Margherita pizza + 1 Prosciutto e Funghi pizza + 1 Gnocchi alla Sorrentina + 4 glasses of house lemonade',
-      image: '/images/pizzas/family-offer.png',
+      image: 'images/pizzas/family-offer.png',
       oldPrice: '111 DT',
       newPrice: '99 DT',
     },
@@ -91,7 +91,7 @@ export class Home implements OnInit, OnDestroy {
       name: 'La Grande Tavolata',
       description:
         '1 Quattro Formaggi pizza + 1 Ortolana pizza + 1 Pistacchio pizza + 1 Paccheri allo Scarpariello + 2 Tiramisù + 4 glasses of house lemonade',
-      image: '/images/pizzas/italian-feast.png',
+      image: 'images/pizzas/italian-feast.png',
       oldPrice: '167 DT',
       newPrice: '140 DT',
     },
@@ -99,7 +99,7 @@ export class Home implements OnInit, OnDestroy {
 
   slides: HeroSlide[] = [
     {
-      image: '/images/home/hero-pizza.png',
+      image: 'images/home/hero-pizza.png',
       title: 'EL TUNISINO, Pizzeria Napoletana',
       description: 'Napoli nel cuore. Tunisia nell’anima.',
       buttons: [
@@ -116,7 +116,7 @@ export class Home implements OnInit, OnDestroy {
       ],
     },
     {
-      image: '/images/home/hero-pizza-2.png',
+      image: 'images/home/hero-pizza-2.png',
       title: 'Ready to taste Naples!',
       description: 'Order your favorite pizza or join us at the restaurant.',
       buttons: [

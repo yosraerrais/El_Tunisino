@@ -49,73 +49,73 @@ export class Menu implements OnInit, OnDestroy {
       name: 'Margherita',
       description: 'San Marzano tomatoes, fior di latte mozzarella, fresh basil, extra-virgin olive oil.',
       price: '22 DT',
-      image: '/images/pizzas/margherita.png'
+      image: 'images/pizzas/margherita.png'
     },
     {
       name: 'Marinara',
       description: 'San Marzano tomatoes, fresh garlic, oregano, extra-virgin olive oil.',
       price: '20 DT',
-      image: '/images/pizzas/marinara.png'
+      image: 'images/pizzas/marinara.png'
     },
     {
       name: 'Diavola',
       description: 'San Marzano tomatoes, fior di latte mozzarella, spicy salami, fresh basil, extra-virgin olive oil.',
       price: '28 DT',
-      image: '/images/pizzas/diavola.png'
+      image: 'images/pizzas/diavola.png'
     },
     {
       name: 'Bufalina',
       description: 'San Marzano tomatoes, mozzarella di bufala, fresh basil, extra-virgin olive oil.',
       price: '30 DT',
-      image: '/images/pizzas/bufalina.png'
+      image: 'images/pizzas/bufalina.png'
     },
     {
       name: 'Prosciutto e Funghi',
       description: 'San Marzano tomatoes, fior di latte mozzarella, cooked ham, mushrooms, fresh basil, extra-virgin olive oil.',
       price: '32 DT',
-      image: '/images/pizzas/prosciutto.png'
+      image: 'images/pizzas/prosciutto.png'
     },
     {
       name: 'Quattro Formaggi',
       description: 'Fior di latte mozzarella, Gorgonzola, Parmigiano Reggiano, provolone.',
       price: '34 DT',
-      image: '/images/pizzas/quattro.png'
+      image: 'images/pizzas/quattro.png'
     },
     {
       name: 'Capricciosa',
       description: 'San Marzano tomatoes, fior di latte mozzarella, cooked ham, mushrooms, artichokes, black olives, extra-virgin olive oil.',
       price: '36 DT',
-      image: '/images/pizzas/capricciosa.png'
+      image: 'images/pizzas/capricciosa.png'
     },
     {
       name: 'Ortolana',
       description: 'San Marzano tomatoes, fior di latte mozzarella, grilled zucchini, eggplant, bell peppers, fresh basil, extra-virgin olive oil.',
       price: '27 DT',
-      image: '/images/pizzas/ortolana.png'
+      image: 'images/pizzas/ortolana.png'
     },
     {
       name: 'Parma',
       description: 'San Marzano tomatoes, fior di latte mozzarella, Prosciutto di Parma, fresh arugula, Parmigiano Reggiano shavings, extra-virgin olive oil.',
       price: '40 DT',
-      image: '/images/pizzas/parma.png'
+      image: 'images/pizzas/parma.png'
     },
     {
       name: 'burata',
       description: 'San Marzano tomatoes, fior di latte mozzarella, fresh burrata, cherry tomatoes, fresh basil, extra-virgin olive oil.',
       price: '42 DT',
-      image: '/images/pizzas/burata.png'
+      image: 'images/pizzas/burata.png'
     },
     {
       name: 'Pistacchio',
       description: 'Fior di latte mozzarella, mortadella, stracciatella cheese, crushed pistachios, fresh basil, extra-virgin olive oil.',
       price: '45 DT',
-      image: '/images/pizzas/pistacchio.png'
+      image: 'images/pizzas/pistacchio.png'
     },
     {
       name: 'Tonno e Cipolla',
       description: 'San Marzano tomatoes, fior di latte mozzarella, tuna, red onion, black olives, extra-virgin olive oil.',
       price: '29 DT',
-      image: '/images/pizzas/tonno.png'
+      image: 'images/pizzas/tonno.png'
     }
   ];
 
@@ -124,37 +124,37 @@ export class Menu implements OnInit, OnDestroy {
       name: 'Spaghetti al Pomodoro',
       description: 'Spaghetti, San Marzano tomato sauce, garlic, fresh basil, extra-virgin olive oil, Parmigiano Reggiano.',
       price: '22 DT',
-      image: '/images/pasta/pomodoro.png'
+      image: 'images/pasta/pomodoro.png'
     },
     {
       name: 'Gnocchi alla Sorrentina',
       description: 'Potato gnocchi, tomato sauce, fior di latte mozzarella, Parmigiano Reggiano, fresh basil, extra-virgin olive oil.',
       price: '28 DT',
-      image: '/images/pasta/gnocchi.png'
+      image: 'images/pasta/gnocchi.png'
     },
     {
       name: 'Ziti al Ragù Napoletano',
       description: 'Ziti pasta, slow-cooked tomato and beef ragù, onion, red wine, Parmigiano Reggiano, fresh basil.',
       price: '32 DT',
-      image: '/images/pasta/ziti.png'
+      image: 'images/pasta/ziti.png'
     },
     {
       name: 'Pasta e Patate con Provola',
       description: 'Mixed short pasta, potatoes, onion, carrot, celery, vegetable stock, smoked provola, Parmigiano Reggiano, extra-virgin olive oil.',
       price: '26 DT',
-      image: '/images/pasta/patate.png'
+      image: 'images/pasta/patate.png'
     },
     {
       name: 'Spaghetti alle Vongole',
       description: 'Spaghetti, fresh clams, garlic, parsley, extra-virgin olive oil, white wine, a touch of chili.',
       price: '38 DT',
-      image: '/images/pasta/vongole.png'
+      image: 'images/pasta/vongole.png'
     },
     {
       name: 'Paccheri allo Scarpariello',
       description: 'Paccheri pasta, cherry tomatoes, garlic, fresh basil, Parmigiano Reggiano, Pecorino Romano, extra-virgin olive oil.',
       price: '27 DT',
-      image: '/images/pasta/paccheri.png'
+      image: 'images/pasta/paccheri.png'
     }
   ];
 
@@ -163,25 +163,25 @@ export class Menu implements OnInit, OnDestroy {
       name: 'Babà al Rum',
       description: 'Soft yeast-leavened sponge cake, rum syrup, sugar, butter, eggs, flour, yeast.',
       price: '14 DT',
-      image: '/images/desserts/baba.png'
+      image: 'images/desserts/baba.png'
     },
     {
       name: 'Sfogliatella Riccia',
       description: 'Crisp layered pastry, ricotta, semolina, sugar, candied orange peel, cinnamon, vanilla.',
       price: '12 DT',
-      image: '/images/desserts/riccia.png'
+      image: 'images/desserts/riccia.png'
     },
     {
       name: 'Pastiera Napoletana',
       description: 'Shortcrust pastry, ricotta, cooked wheat, eggs, sugar, candied citrus peel, orange blossom water, cinnamon.',
       price: '14 DT',
-      image: '/images/desserts/napoletana.png'
+      image: 'images/desserts/napoletana.png'
     },
     {
       name: 'Tiramisù',
       description: 'Savoiardi biscuits, espresso coffee, mascarpone, eggs, sugar, unsweetened cocoa powder.',
       price: '16 DT',
-      image: '/images/desserts/tiramisu.png'
+      image: 'images/desserts/tiramisu.png'
     }
   ];
 
@@ -190,31 +190,31 @@ export class Menu implements OnInit, OnDestroy {
       name: 'Espresso Napoletano',
       description: 'Freshly ground espresso coffee, filtered water.',
       price: '5 DT',
-      image: '/images/drinks/espresso.png'
+      image: 'images/drinks/espresso.png'
     },
     {
       name: 'Limonata',
       description: 'Fresh lemon juice, sparkling water, sugar syrup, ice, fresh mint (optional).',
       price: '8 DT',
-      image: '/images/drinks/limonata.png'
+      image: 'images/drinks/limonata.png'
     },
     {
       name: 'Chinotto',
       description: 'Italian chinotto citrus soft drink, served chilled over ice, with an orange slice (optional).',
       price: '9 DT',
-      image: '/images/drinks/chinotto.png'
+      image: 'images/drinks/chinotto.png'
     },
     {
       name: 'Aranciata',
       description: 'Italian orange soda, fresh orange slice, ice (optional).',
       price: '9 DT',
-      image: '/images/drinks/aranciata.png'
+      image: 'images/drinks/aranciata.png'
     },
     {
       name: 'Acqua Frizzante',
       description: 'Sparkling mineral water, lemon wedge (optional).',
       price: '5 DT',
-      image: '/images/drinks/water.png'
+      image: 'images/drinks/water.png'
     }
   ];
 

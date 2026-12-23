@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "angular-learning-app": {
+    "el_tunisino": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -61,10 +61,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "angular-learning-app:build:production"
+              "buildTarget": "el_tunisino:build:production"
             },
             "development": {
-              "buildTarget": "angular-learning-app:build:development"
+              "buildTarget": "el_tunisino:build:development"
             }
           },
           "defaultConfiguration": "development"
