@@ -1,0 +1,57 @@
+<header class="navbar">
+  <div class="navbar-inner container">
+    <a routerLink="/" class="navbar-logo" (click)="closeMenu()">
+      <img src="/images/logo/logo.svg" alt="El Tunisino">
+    </a>
+
+<button
+  type="button"
+  class="navbar-burger"
+  [attr.aria-expanded]="isMenuOpen"
+  aria-label="Toggle navigation menu"
+  (click)="toggleMenu()"
+>
+  <tabler-icon
+    [icon]="isMenuOpen ? icons.close : icons.menu"
+    [size]="28"
+    [stroke]="1.75"
+    aria-hidden="true"
+  />
+</button>
+
+    <div class="navbar-drawer" [class.is-open]="isMenuOpen">
+      <nav class="navbar-links">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">
+          Home
+        </a>
+        <a routerLink="/menu" routerLinkActive="active" (click)="closeMenu()">
+          Menu
+        </a>
+        <a routerLink="/story" routerLinkActive="active" (click)="closeMenu()">
+          Our Story
+        </a>
+        <a routerLink="/offers" routerLinkActive="active" (click)="closeMenu()">
+          Offers
+        </a>
+        <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">
+          Contact
+        </a>
+      </nav>
+
+      <div class="navbar-actions">
+        <a routerLink="/reservation" class="btn btn-primary" (click)="closeMenu()">
+          Reservation
+        </a>
+        <a routerLink="/order" class="btn btn-secondary navbar-order-link" (click)="closeMenu()">
+            <span>Order</span>
+
+  @if (cartCount() > 0) {
+    <span class="cart-count">
+      {{ cartCount() }}
+    </span>
+  }
+        </a>
+      </div>
+    </div>
+  </div>
+</header>

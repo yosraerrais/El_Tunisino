@@ -1,0 +1,50 @@
+.offers-page {
+  width: 90%;
+  max-width: 1200px;
+  min-height: 450px;
+  margin: 0 auto;
+  padding: 40px 0 65px;
+}
+
+.page-title {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 40px;
+}
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 850px) {
+  .offers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .offers-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .offers-grid > app-featured-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 550px) {
+  .offers-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .offers-grid > app-featured-card {
+    width: 100%;
+    max-width: 100%;
+  }
+}

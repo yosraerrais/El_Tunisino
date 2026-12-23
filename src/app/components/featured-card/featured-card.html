@@ -1,0 +1,31 @@
+<article class="featured-card">
+
+  <img [src]="image" [alt]="name">
+
+  <div class="featured-card-content">
+
+    <h3>{{ name }}</h3>
+
+    <p>{{ description }}</p>
+
+    <div class="featured-card-bottom">
+
+      <div class="price-group">
+        <span class="old-price">{{ oldPrice }}</span>
+        <span class="new-price">{{ newPrice }}</span>
+      </div>
+
+
+<button
+  type="button"
+  class="btn btn-green"
+  (click)="addToOrder()">
+  {{ added ? 'Added!' : 'Add to Order' }}
+</button>
+
+
+    </div>
+
+  </div>
+
+</article>

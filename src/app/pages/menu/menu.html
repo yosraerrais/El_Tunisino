@@ -1,0 +1,148 @@
+<div class="menu-page container">
+
+  <header class="page-heading">
+    <h1>The Menu</h1>
+  </header>
+
+  <div class="menu-search">
+    <input
+      type="text"
+      placeholder="Search for your favorite dish..."
+      aria-label="Search for your favorite dish"
+      [(ngModel)]="searchTerm">
+
+    @if (searchTerm) {
+      <button
+        type="button"
+        class="clear-search-btn"
+        aria-label="Clear search"
+        (click)="clearSearch()">
+        <tabler-icon [icon]="closeIcon" [size]="18" [stroke]="1.75" aria-hidden="true"></tabler-icon>
+      </button>
+    }
+  </div>
+
+  @if (filteredPizzaItems.length > 0) {
+    <section class="menu-category">
+      <h2>Pizza</h2>
+
+      <div class="menu-grid">
+        @for (item of visibleItems(filteredPizzaItems, 'pizza'); track item.name) {
+          <app-menu-card
+            [name]="item.name"
+            [description]="item.description"
+            [price]="item.price"
+            [image]="item.image">
+          </app-menu-card>
+        }
+      </div>
+
+      @if (canShowMore(filteredPizzaItems)) {
+        <div class="show-more-wrap">
+          <button
+            type="button"
+            class="show-more-btn"
+            (click)="toggleCategory('pizza')">
+            {{ expandedCategories.pizza ? 'Show less' : 'Show more' }}
+          </button>
+        </div>
+      }
+    </section>
+  }
+
+  @if (filteredPastaItems.length > 0) {
+    <section class="menu-category">
+      <h2>Pasta</h2>
+
+      <div class="menu-grid">
+        @for (item of visibleItems(filteredPastaItems, 'pasta'); track item.name) {
+          <app-menu-card
+            [name]="item.name"
+            [description]="item.description"
+            [price]="item.price"
+            [image]="item.image">
+          </app-menu-card>
+        }
+      </div>
+
+      @if (canShowMore(filteredPastaItems)) {
+        <div class="show-more-wrap">
+          <button
+            type="button"
+            class="show-more-btn"
+            (click)="toggleCategory('pasta')">
+            {{ expandedCategories.pasta ? 'Show less' : 'Show more' }}
+          </button>
+        </div>
+      }
+    </section>
+  }
+
+  @if (filteredDessertItems.length > 0) {
+    <section class="menu-category">
+      <h2>Dessert</h2>
+
+      <div class="menu-grid">
+        @for (item of visibleItems(filteredDessertItems, 'desserts'); track item.name) {
+          <app-menu-card
+            [name]="item.name"
+            [description]="item.description"
+            [price]="item.price"
+            [image]="item.image">
+          </app-menu-card>
+        }
+      </div>
+
+      @if (canShowMore(filteredDessertItems)) {
+        <div class="show-more-wrap">
+          <button
+            type="button"
+            class="show-more-btn"
+            (click)="toggleCategory('desserts')">
+            {{ expandedCategories.desserts ? 'Show less' : 'Show more' }}
+          </button>
+        </div>
+      }
+    </section>
+  }
+
+  @if (filteredDrinkItems.length > 0) {
+    <section class="menu-category">
+      <h2>Drinks</h2>
+
+      <div class="menu-grid">
+        @for (item of visibleItems(filteredDrinkItems, 'drinks'); track item.name) {
+          <app-menu-card
+            [name]="item.name"
+            [description]="item.description"
+            [price]="item.price"
+            [image]="item.image">
+          </app-menu-card>
+        }
+      </div>
+
+      @if (canShowMore(filteredDrinkItems)) {
+        <div class="show-more-wrap">
+          <button
+            type="button"
+            class="show-more-btn"
+            (click)="toggleCategory('drinks')">
+            {{ expandedCategories.drinks ? 'Show less' : 'Show more' }}
+          </button>
+        </div>
+      }
+    </section>
+  }
+
+  @if (
+    filteredPizzaItems.length === 0 &&
+    filteredPastaItems.length === 0 &&
+    filteredDessertItems.length === 0 &&
+    filteredDrinkItems.length === 0
+  ) {
+    <p class="no-results">
+      No dishes found. Try another search.
+    </p>
+  }
+<app-back-to-top />
+</div>

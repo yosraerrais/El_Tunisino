@@ -1,0 +1,228 @@
+<div class="order-page container">
+
+  <h1>Your Order</h1>
+
+  @if (submittedOrder) {
+
+    <div class="empty-cart order-confirmation">
+      <p class="form-banner ok" role="status">Order confirmed and saved.</p>
+      <h2>Thank you, {{ submittedOrder.customer.name }}!</h2>
+      <p>Your order has been submitted successfully.</p>
+      <p>We will contact you at {{ submittedOrder.customer.phone }} to confirm the details.</p>
+      <p><strong>Total paid:</strong> {{ submittedOrder.total }} DT</p>
+
+      <div class="confirmation-actions">
+        <a routerLink="/menu" class="btn btn-green">
+          Back to Menu
+        </a>
+        <button type="button" class="btn btn-secondary" (click)="startNewOrder()">
+          Start Another Order
+        </button>
+      </div>
+    </div>
+
+  } @else if (cartItems().length > 0) {
+
+    <div class="cart-items">
+
+      @for (item of cartItems(); track item.name) {
+        <article class="cart-item">
+
+          <img [src]="item.image" [alt]="item.name">
+
+          <div class="cart-item-info">
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+          </div>
+
+          <strong class="cart-item-price">
+            {{ item.price * item.quantity }} DT
+          </strong>
+
+          <div class="quantity-control">
+            <button type="button"
+                    (click)="changeQuantity(item, -1)">−</button>
+
+            <span>{{ item.quantity }}</span>
+
+            <button type="button"
+                    (click)="changeQuantity(item, 1)">+</button>
+          </div>
+
+          <button
+            type="button"
+            class="remove-button"
+            aria-label="Remove item"
+            (click)="removeItem(item)">
+            <tabler-icon icon="trash" [size]="20" />
+          </button>
+
+        </article>
+      }
+
+    </div>
+
+    <form
+      class="checkout-form"
+      #checkoutForm="ngForm"
+      (ngSubmit)="checkout(checkoutForm)"
+      novalidate>
+
+      <div class="checkout-left">
+
+        <div class="field-wrapper">
+          <input
+            type="text"
+            placeholder="Name..."
+            name="customerName"
+            [(ngModel)]="customer.name"
+            (ngModelChange)="onDraftChange()"
+            required
+            minlength="2"
+            #nameField="ngModel"
+            [class.input-error]="nameField.invalid && (nameField.touched || checkoutForm.submitted)">
+
+          @if (nameField.invalid && (nameField.touched || checkoutForm.submitted)) {
+            <small class="form-error">
+              Please enter your name (at least 2 characters).
+            </small>
+          } @else if (nameField.valid && nameField.touched) {
+            <small class="form-ok">Looks good.</small>
+          }
+        </div>
+
+        <div class="field-wrapper">
+          <input
+            type="tel"
+            placeholder="Phone..."
+            name="customerPhone"
+            [(ngModel)]="customer.phone"
+            (ngModelChange)="onDraftChange()"
+            required
+            pattern="[0-9+ ]{8,15}"
+            #phoneField="ngModel"
+            [class.input-error]="phoneField.invalid && (phoneField.touched || checkoutForm.submitted)">
+
+          @if (phoneField.invalid && (phoneField.touched || checkoutForm.submitted)) {
+            <small class="form-error">
+              Please enter a valid phone number (8–15 digits).
+            </small>
+          } @else if (phoneField.valid && phoneField.touched) {
+            <small class="form-ok">Phone number format looks good.</small>
+          }
+        </div>
+
+        <div class="coupon-row">
+          <input
+            type="text"
+            placeholder="Coupon Code..."
+            name="coupon"
+            [(ngModel)]="customer.coupon"
+            (ngModelChange)="onDraftChange()">
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="applyCoupon()">
+            Apply
+          </button>
+        </div>
+
+        @if (couponFeedback) {
+          <small [class]="couponFeedback.type === 'ok' ? 'form-ok' : 'form-error'">
+            {{ couponFeedback.text }}
+          </small>
+        }
+
+        <textarea
+          placeholder="Comments (Optional)"
+          name="comments"
+          [(ngModel)]="customer.comments"
+          (ngModelChange)="onDraftChange()">
+        </textarea>
+
+      </div>
+
+      <div class="checkout-right">
+
+        <div class="delivery-options">
+
+          <label>
+            <input
+              type="radio"
+              name="deliveryType"
+              value="pickup"
+              [(ngModel)]="customer.deliveryType"
+              (ngModelChange)="onDeliveryTypeChange()">
+            Pickup
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              name="deliveryType"
+              value="delivery"
+              [(ngModel)]="customer.deliveryType"
+              (ngModelChange)="onDeliveryTypeChange()">
+            Delivery
+          </label>
+
+        </div>
+
+        @if (customer.deliveryType === 'delivery') {
+
+          <div class="field-wrapper">
+            <input
+              type="text"
+              placeholder="Address..."
+              name="address"
+              [(ngModel)]="customer.address"
+              (ngModelChange)="onDraftChange()"
+              required
+              minlength="4"
+              #addressField="ngModel"
+              [class.input-error]="addressField.invalid && (addressField.touched || checkoutForm.submitted)">
+
+            @if (addressField.invalid && (addressField.touched || checkoutForm.submitted)) {
+              <small class="form-error">
+                Please enter your delivery address (at least 4 characters).
+              </small>
+            } @else if (addressField.valid && addressField.touched) {
+              <small class="form-ok">Delivery address looks good.</small>
+            }
+          </div>
+
+        }
+
+        <div class="order-total">
+          <span>Total</span>
+          <strong>{{ total }} DT</strong>
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-red">
+          Proceed to Checkout
+        </button>
+
+      </div>
+
+    </form>
+
+  } @else {
+
+    <div class="empty-cart">
+      <h2>Your cart is empty.</h2>
+
+      <p>
+        Discover our pizzas and choose your favorites.
+      </p>
+
+      <a routerLink="/menu" class="btn btn-green">
+        View Menu
+      </a>
+    </div>
+
+  }
+
+</div>

@@ -1,0 +1,145 @@
+<div class="contact-page container">
+
+  <section class="contact-split">
+
+    <div class="contact-image">
+      <img
+        src="/images/home/brothers.png"
+        alt="The El Tunisino brothers preparing pizza"
+      />
+    </div>
+
+    <div class="contact-form-container">
+
+      <h1>Contact Us</h1>
+
+      <p>
+        Send us your message and our team will definitely
+        get back to you as soon as possible
+      </p>
+
+      <form (ngSubmit)="sendMessage()" novalidate>
+
+        <div class="contact-fields">
+
+          <div class="field-wrapper">
+            <div class="input-with-icon" [class.input-error]="errors.firstName">
+              <tabler-icon [icon]="icons.user" [size]="18" [stroke]="1.75" aria-hidden="true" />
+              <input
+                type="text"
+                name="firstName"
+                placeholder="First Name..."
+                [(ngModel)]="contactForm.firstName"
+                (input)="clearFieldError('firstName')"
+                required
+              />
+            </div>
+            @if (errors.firstName) {
+              <small class="form-error">{{ errors.firstName }}</small>
+            }
+          </div>
+
+          <div class="field-wrapper">
+            <div class="input-with-icon" [class.input-error]="errors.lastName">
+              <tabler-icon [icon]="icons.user" [size]="18" [stroke]="1.75" aria-hidden="true" />
+              <input
+                type="text"
+                name="lastName"
+                placeholder="Last Name..."
+                [(ngModel)]="contactForm.lastName"
+                (input)="clearFieldError('lastName')"
+                required
+              />
+            </div>
+            @if (errors.lastName) {
+              <small class="form-error">{{ errors.lastName }}</small>
+            }
+          </div>
+
+          <div class="field-wrapper">
+            <div class="input-with-icon" [class.input-error]="errors.email">
+              <tabler-icon [icon]="icons.mail" [size]="18" [stroke]="1.75" aria-hidden="true" />
+              <input
+                type="email"
+                name="email"
+                placeholder="Email...."
+                [(ngModel)]="contactForm.email"
+                (input)="clearFieldError('email')"
+                required
+              />
+            </div>
+            @if (errors.email) {
+              <small class="form-error">{{ errors.email }}</small>
+            }
+          </div>
+
+          <div class="field-wrapper">
+            <div class="input-with-icon" [class.input-error]="errors.phone">
+              <tabler-icon [icon]="icons.phone" [size]="18" [stroke]="1.75" aria-hidden="true" />
+              <input
+                type="tel"
+                name="phone"
+                placeholder="Phone ..."
+                [(ngModel)]="contactForm.phone"
+                (input)="clearFieldError('phone')"
+              />
+            </div>
+            @if (errors.phone) {
+              <small class="form-error">{{ errors.phone }}</small>
+            }
+          </div>
+
+        </div>
+
+        <div class="field-wrapper">
+          <label for="contact-message">Message</label>
+
+          <textarea
+            id="contact-message"
+            name="message"
+            placeholder="Tell us how we can help you"
+            [(ngModel)]="contactForm.message"
+            (input)="clearFieldError('message')"
+            [class.input-error]="errors.message"
+            required
+          ></textarea>
+          @if (errors.message) {
+            <small class="form-error">{{ errors.message }}</small>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-green">
+          Send message
+        </button>
+
+      </form>
+
+      @if (successMessage) {
+        <p class="form-banner ok" role="status">{{ successMessage }}</p>
+      }
+
+    </div>
+
+  </section>
+
+  <section class="contact-cards">
+    <article class="contact-card">
+      <tabler-icon [icon]="icons.phone" [size]="34" [stroke]="1.75" class="contact-icon" aria-hidden="true" />
+      <h2>Call Us</h2>
+      <p>(+216) 12 345 678</p>
+    </article>
+
+    <article class="contact-card">
+      <tabler-icon [icon]="icons.mail" [size]="34" [stroke]="1.75" class="contact-icon" aria-hidden="true" />
+      <h2>Email Us</h2>
+      <p>eltunisino@gmail.com</p>
+    </article>
+
+    <article class="contact-card">
+      <tabler-icon [icon]="icons.mapPin" [size]="34" [stroke]="1.75" class="contact-icon" aria-hidden="true" />
+      <h2>Our location</h2>
+      <p>Sidi Bou Said, Tunis</p>
+    </article>
+  </section>
+
+</div>

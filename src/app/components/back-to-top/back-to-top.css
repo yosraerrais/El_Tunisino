@@ -1,0 +1,40 @@
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--color-beige);
+  color: var(--color-dark);
+
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+
+  z-index: 1000;
+
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.back-to-top:hover {
+  transform: translateY(-4px);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--color-beige);
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .back-to-top {
+    width: 42px;
+    height: 42px;
+    right: 18px;
+    bottom: 20px;
+  }
+}

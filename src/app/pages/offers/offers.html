@@ -1,0 +1,17 @@
+<div class="offers-page container">
+
+  <h1 class="page-title">This Month’s Offers</h1>
+
+  <div class="offers-grid">
+    @for (offer of offers; track offer.name) {
+      <app-featured-card
+        [name]="offer.name"
+        [description]="offer.description"
+        [image]="offer.image"
+        [oldPrice]="offer.oldPrice"
+        [newPrice]="offer.newPrice">
+      </app-featured-card>
+    }
+  </div>
+
+</div>

@@ -1,0 +1,145 @@
+<div class="reservation-page container">
+  <h1>Reserve Your Table</h1>
+
+  <form class="reservation-form" (ngSubmit)="submitReservation()" novalidate>
+
+    <div class="reservation-fields">
+
+      <div class="form-group">
+        <label for="reservation-name">Name</label>
+        <div class="input-with-icon" [class.input-error]="errors.name">
+          <tabler-icon icon="user" [size]="18" aria-hidden="true" />
+          <input
+            id="reservation-name"
+            type="text"
+            name="name"
+            placeholder="Your name..."
+            [(ngModel)]="reservation.name"
+            (input)="clearFieldError('name')"
+            required>
+        </div>
+        @if (errors.name) {
+          <small class="form-error">{{ errors.name }}</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="reservation-phone">Phone</label>
+        <div class="input-with-icon" [class.input-error]="errors.phone">
+          <tabler-icon icon="phone" [size]="18" aria-hidden="true" />
+          <input
+            id="reservation-phone"
+            type="tel"
+            name="phone"
+            placeholder="Your phone..."
+            [(ngModel)]="reservation.phone"
+            (input)="clearFieldError('phone')"
+            required>
+        </div>
+        @if (errors.phone) {
+          <small class="form-error">{{ errors.phone }}</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="reservation-email">Email</label>
+        <div class="input-with-icon" [class.input-error]="errors.email">
+          <tabler-icon icon="mail" [size]="18" aria-hidden="true" />
+          <input
+            id="reservation-email"
+            type="email"
+            name="email"
+            placeholder="Your email..."
+            [(ngModel)]="reservation.email"
+            (input)="clearFieldError('email')"
+            required>
+        </div>
+        @if (errors.email) {
+          <small class="form-error">{{ errors.email }}</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>Number of guests</label>
+
+        <div class="guest-counter" [class.input-error]="errors.guests">
+          <button type="button" (click)="changeGuests(-1)" aria-label="Decrease guests">
+            <tabler-icon icon="minus" [size]="16" />
+          </button>
+          <span>{{ reservation.guests }}</span>
+          <button type="button" (click)="changeGuests(1)" aria-label="Increase guests">
+            <tabler-icon icon="plus" [size]="16" />
+          </button>
+        </div>
+        @if (guestNotice) {
+          <small class="form-notice">{{ guestNotice }}</small>
+        }
+        @if (errors.guests) {
+          <small class="form-error">{{ errors.guests }}</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="reservation-date">Date</label>
+        <div class="input-with-icon" [class.input-error]="errors.date">
+          <input
+            id="reservation-date"
+            type="date"
+            name="date"
+            [(ngModel)]="reservation.date"
+            (change)="clearFieldError('date')"
+            required>
+        </div>
+        @if (errors.date) {
+          <small class="form-error">{{ errors.date }}</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="reservation-time">Time</label>
+        <div class="input-with-icon" [class.input-error]="errors.time">
+          <input
+            id="reservation-time"
+            type="time"
+            name="time"
+            [(ngModel)]="reservation.time"
+            (change)="clearFieldError('time')"
+            required>
+        </div>
+        @if (errors.time) {
+          <small class="form-error">{{ errors.time }}</small>
+        }
+      </div>
+
+      <div class="form-group full-width">
+        <label for="reservation-comments">Comments (Optional)</label>
+        <textarea
+          id="reservation-comments"
+          name="comments"
+          placeholder="Any special requests?"
+          [(ngModel)]="reservation.comments">
+        </textarea>
+      </div>
+
+    </div>
+
+    <div class="reservation-bottom">
+      <p>
+        Table is kept for 15 minutes after the reservation time.
+        We appreciate you being on time.
+      </p>
+
+      <button type="submit" class="btn btn-red">
+        Confirm
+      </button>
+    </div>
+
+    @if (confirmationMessage) {
+      <p class="form-banner ok" role="status">
+        {{ confirmationMessage }}
+      </p>
+    }
+
+  </form>
+
+</div>

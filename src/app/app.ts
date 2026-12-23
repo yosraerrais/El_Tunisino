@@ -1,12 +1,21 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+import { Navbar } from './components/navbar/navbar';
+import { Footer } from './components/footer/footer';
+import { CartToast } from './components/cart-toast/cart-toast';
+
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [
+    RouterOutlet,
+    Navbar,
+    Footer,
+    CartToast
+  ],
   templateUrl: './app.html',
+  styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('angular-learning-app');
+
 }

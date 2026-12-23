@@ -1,0 +1,28 @@
+<article class="menu-card">
+
+  <img [src]="image" [alt]="name">
+
+  <div class="menu-card-content">
+
+    <h3>{{ name }}</h3>
+
+    <p>{{ description }}</p>
+
+    <div class="menu-card-bottom">
+
+      <span class="price">{{ price }}</span>
+
+
+<button
+  type="button"
+  class="btn btn-green"
+  (click)="addToOrder()">
+  {{ added ? 'Added!' : 'Add to Order' }}
+</button>
+
+
+    </div>
+
+  </div>
+
+</article>

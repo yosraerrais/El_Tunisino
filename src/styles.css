@@ -1,1 +1,206 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --color-primary: #356873;
+  --color-red: #C7472C;
+  --color-green: #596044;
+  --color-beige: #E4CBA3;
+  --color-cream: #FFF7EB;
+  --color-dark: #292327;
+
+  --color-text: var(--color-dark);
+  --color-text-light: #FFF7EB;
+
+  --font-heading: 'Montagu Slab', serif;
+  --font-body: 'Manrope', sans-serif;
+}
+
+
+.container {
+  width: min(1200px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.full-width {
+  width: 100%;
+}
+
+img {
+  max-width: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  text-decoration: none;
+
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-cream);
+  border-color: var(--color-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-cream);
+  color: var(--color-primary);
+}
+
+.btn-secondary {
+  background-color: var(--color-cream);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary);
+  color: var(--color-cream);
+}
+
+.btn-red {
+  background-color: var(--color-red);
+  color: var(--color-cream);
+  border-color: var(--color-red);
+}
+
+.btn-red:hover {
+  background-color: var(--color-cream);
+  color: var(--color-red);
+}
+
+.btn-green {
+  background-color: var(--color-green);
+  color: var(--color-cream);
+  border-color: var(--color-green);
+}
+
+.btn-green:hover {
+  background-color: var(--color-cream);
+  color: var(--color-green);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 10px;
+  border-radius: 20px;
+
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-available {
+  background-color: var(--color-green);
+  color: var(--color-cream);
+}
+
+.status-popular {
+  background-color: var(--color-primary);
+  color: var(--color-cream);
+}
+
+.status-new {
+  background-color: var(--color-beige);
+  color: var(--color-dark);
+}
+
+.status-sold-out {
+  background-color: var(--color-red);
+  color: var(--color-cream);
+}
+
+.status-offer {
+  background-color: var(--color-red);
+  color: var(--color-cream);
+}
+
+.form-error {
+  display: block;
+  color: var(--color-red, #C7472C);
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.form-ok {
+  display: block;
+  color: var(--color-green, #596044);
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.form-notice {
+  display: block;
+  color: var(--color-dark, #292327);
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.form-banner {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+.form-banner.ok {
+  background-color: rgba(89, 96, 68, 0.14);
+  border: 1px solid var(--color-green, #596044);
+  color: var(--color-green, #596044);
+}
+
+.form-banner.error {
+  background-color: rgba(199, 71, 44, 0.1);
+  border: 1px solid var(--color-red, #C7472C);
+  color: var(--color-red, #C7472C);
+}
+
+.input-error {
+  border-color: var(--color-red, #C7472C) !important;
+  background-color: rgba(199, 71, 44, 0.05) !important;
+}
