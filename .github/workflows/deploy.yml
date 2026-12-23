@@ -38,7 +38,7 @@ jobs:
       - name: Upload production files
         uses: actions/upload-pages-artifact@v4
         with:
-          path: dist/el_tunisino
+          path: dist/el_tunisino/browser
 
   deploy:
     environment:
