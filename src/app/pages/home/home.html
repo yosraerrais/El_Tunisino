@@ -42,6 +42,12 @@
 </section>
 
 <section class="intro section-container">
+  <div
+    class="mobile-bg"
+    aria-hidden="true"
+    [style.background-image]="'url(images/home/sidi-bou-said.png)'"
+  ></div>
+
   <div class="intro-image">
     <img src="images/home/sidi-bou-said.png"
          alt="A pizza in a beautiful setting inspired by Sidi Bou Saïd">
@@ -52,7 +58,7 @@
     <h2>A taste of Naples,<br>at home in Sidi Bou Saïd.</h2>
 
     <p>
-At El Tunisino, traditional Neapolitan recipes meet the warmth of Tunisia. From handmade dough to fresh ingredients, every pizza brings a little taste of Naples to the heart of Sidi Bou Said.
+      At El Tunisino, traditional Neapolitan recipes meet the warmth of Tunisia. From handmade dough to fresh ingredients, every pizza brings a little taste of Naples to the heart of Sidi Bou Said.
     </p>
 
     <a routerLink="/story" class="btn btn-red">Discover Our Story</a>
@@ -82,12 +88,18 @@ At El Tunisino, traditional Neapolitan recipes meet the warmth of Tunisia. From 
 </section>
 
 <section class="story-section section-container">
+  <div
+    class="mobile-bg"
+    aria-hidden="true"
+    [style.background-image]="'url(images/home/brothers.png)'"
+  ></div>
+
   <div class="story-content">
     <p class="eyebrow section-eyebrow">TWO BROTHERS, ONE PASSION</p>
     <h2>From Naples To Tunisia</h2>
 
     <p>
-Our story began in Naples, where two brothers grew up surrounded by the traditions of Neapolitan pizza. Years later, their journey brought them to Tunisia, where they decided to share the flavors they loved and create a place that feels like home.
+      Our story began in Naples, where two brothers grew up surrounded by the traditions of Neapolitan pizza. Years later, their journey brought them to Tunisia, where they decided to share the flavors they loved and create a place that feels like home.
     </p>
 
     <a routerLink="/story" class="btn btn-red">Discover Our Story</a>
@@ -148,27 +160,39 @@ Our story began in Naples, where two brothers grew up surrounded by the traditio
 </section>
 
 <section id="visit-us" class="visit-section section-container">
+  <div
+    class="mobile-bg"
+    aria-hidden="true"
+    [style.background-image]="'url(images/home/restaurant.png)'"
+  ></div>
+
   <div class="visit-content">
     <p class="eyebrow section-eyebrow">WE'RE WAITING FOR YOU</p>
     <h2>Come Visit Us</h2>
 
     <p class="visit-location">Sidi Bou Saïd, Tunisia</p>
 
-        <a routerLink="/" fragment="visit-us" class="btn btn-red">Get Directions</a>
+    <a
+      href="https://maps.app.goo.gl/Xyf8Mc3MSLfqj3NL8"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-red"
+    >
+      Get Directions
+    </a>
 
     <div class="visit-info">
       <h3>Opening Hours</h3>
       <p>Monday – Sunday</p>
       <p>11:00 – 23:00</p>
     </div>
-
-
   </div>
 
   <div class="visit-image">
     <img src="images/home/restaurant.png"
          alt="El Tunisino restaurant entrance">
   </div>
+
   <app-back-to-top />
 </section>
 

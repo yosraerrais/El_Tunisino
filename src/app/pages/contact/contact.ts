@@ -38,7 +38,7 @@ export class Contact {
   successMessage = '';
 
   private readonly emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  private readonly phoneRegex = /^[+]?[\d\s().-]{7,20}$/;
+  private readonly phoneRegex = /^\d{8}$/;
 
   clearFieldError(field: ContactField) {
     if (this.errors[field]) {
@@ -75,9 +75,15 @@ export class Contact {
       nextErrors.email = 'Please enter a valid email address.';
     }
 
-    if (phone && !this.phoneRegex.test(phone)) {
-      nextErrors.phone = 'Please enter a valid phone number.';
-    }
+if (phone) {
+  const normalizedPhone = phone
+    .replace(/[\s().-]/g, '')
+    .replace(/^\+216/, '');
+
+  if (!this.phoneRegex.test(normalizedPhone)) {
+    nextErrors.phone = 'Please enter a valid 8-digit phone number.';
+  }
+}
 
     if (!message) {
       nextErrors.message = 'Please enter a message.';

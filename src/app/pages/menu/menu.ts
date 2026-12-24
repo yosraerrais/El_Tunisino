@@ -254,34 +254,76 @@ export class Menu implements OnInit, OnDestroy {
     return items.slice(0, this.mobilePreviewLimit);
   }
 
-  private filterItems(items: MenuItem[]): MenuItem[] {
+private filterItems(
+  items: MenuItem[],
+  category: MenuCategory
+): MenuItem[] {
 
-    const term = this.searchTerm.trim().toLowerCase();
+  const term = this.searchTerm.trim().toLowerCase();
 
-    if (!term) {
-      return items;
+  if (!term) {
+    return items;
+  }
+
+  const categoryAliases: Record<MenuCategory, string[]> = {
+    pizza: ['pizza', 'pizzas'],
+    pasta: ['pasta'],
+    desserts: ['dessert', 'desserts'],
+    drinks: ['drink', 'drinks', 'beverage', 'beverages']
+  };
+
+  // Search by category
+  if (categoryAliases[category].includes(term)) {
+    return items;
+  }
+
+  // Extract the numeric price
+  const matchesPrice = (price: string): boolean => {
+    const numericPrice = Number(price.replace(/[^\d.]/g, ''));
+
+    const underMatch = term.match(/^(?:under|below|less than)\s*(\d+(?:\.\d+)?)\s*(?:dt)?$/);
+    const aboveMatch = term.match(/^(?:above|over|more than)\s*(\d+(?:\.\d+)?)\s*(?:dt)?$/);
+
+    if (underMatch) {
+      return numericPrice < Number(underMatch[1]);
     }
 
-    return items.filter(item =>
-      item.name.toLowerCase().includes(term) ||
-      item.description.toLowerCase().includes(term)
-    );
-  }
+    if (aboveMatch) {
+      return numericPrice > Number(aboveMatch[1]);
+    }
 
-  get filteredPizzaItems(): MenuItem[] {
-    return this.filterItems(this.pizzaItems);
-  }
+    // Exact price search: 30 or 30 DT
+    const exactPrice = term.match(/^(\d+(?:\.\d+)?)\s*(?:dt)?$/);
 
-  get filteredPastaItems(): MenuItem[] {
-    return this.filterItems(this.pastaItems);
-  }
+    if (exactPrice) {
+      return numericPrice === Number(exactPrice[1]);
+    }
 
-  get filteredDessertItems(): MenuItem[] {
-    return this.filterItems(this.dessertItems);
-  }
+    return price.toLowerCase().includes(term);
+  };
 
-  get filteredDrinkItems(): MenuItem[] {
-    return this.filterItems(this.drinkItems);
-  }
+  return items.filter(item =>
+    item.name.toLowerCase().includes(term) ||
+    item.description.toLowerCase().includes(term) ||
+    categoryAliases[category].some(alias => alias.includes(term)) ||
+    matchesPrice(item.price)
+  );
+}
+
+get filteredPizzaItems(): MenuItem[] {
+  return this.filterItems(this.pizzaItems, 'pizza');
+}
+
+get filteredPastaItems(): MenuItem[] {
+  return this.filterItems(this.pastaItems, 'pasta');
+}
+
+get filteredDessertItems(): MenuItem[] {
+  return this.filterItems(this.dessertItems, 'desserts');
+}
+
+get filteredDrinkItems(): MenuItem[] {
+  return this.filterItems(this.drinkItems, 'drinks');
+}
 
 }

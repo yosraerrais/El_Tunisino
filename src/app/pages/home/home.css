@@ -191,6 +191,9 @@
 .visit-content p {
   margin-top: 0;
 }
+.mobile-bg {
+  display: none;
+}
 @media (max-width: 768px) {
   .hero-slide,
   .hero-content {
@@ -249,28 +252,18 @@
     margin-top: 24px;
     margin-bottom: 24px;
   }
-  .intro::before,
-  .story-section::before,
-  .visit-section::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    opacity: 0.16;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .intro::before {
-    background-image: url('/images/home/sidi-bou-said.png');
-  }
-  .story-section::before {
-    background-image: url('/images/home/brothers.png');
-  }
-  .visit-section::before {
-    background-image: url('/images/home/restaurant.png');
-  }
+  .mobile-bg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+}
+ 
   .intro-image,
   .story-image,
   .visit-image {
