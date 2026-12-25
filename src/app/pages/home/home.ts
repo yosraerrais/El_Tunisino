@@ -7,11 +7,11 @@ import {
   PLATFORM_ID,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { RouterLink } from '@angular/router';
-
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MenuCard } from '../../components/menu-card/menu-card';
 import { FeaturedCard } from '../../components/featured-card/featured-card';
 import { BackToTop } from '../../components/back-to-top/back-to-top';
+import { Subscription } from 'rxjs';
 
 interface HeroButton {
   label: string;
@@ -37,6 +37,12 @@ export class Home implements OnInit, OnDestroy {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly slideDurationMs = 7000;
+
+private readonly route = inject(ActivatedRoute);
+
+private fragmentSubscription?: Subscription;
+private fragmentTimeout?: ReturnType<typeof setTimeout>;
+private highlightTimeout?: ReturnType<typeof setTimeout>;
 
   // Signature pizzas
   signaturePizzas = [
@@ -137,15 +143,62 @@ export class Home implements OnInit, OnDestroy {
   currentSlide = 0;
   private sliderInterval?: ReturnType<typeof setInterval>;
 
-  ngOnInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      this.startSlider();
-    }
+ngOnInit(): void {
+  if (isPlatformBrowser(this.platformId)) {
+    this.startSlider();
+
+    this.fragmentSubscription = this.route.fragment.subscribe(fragment => {
+      if (fragment !== 'opening-hours') {
+        return;
+      }
+
+      if (this.fragmentTimeout) {
+        clearTimeout(this.fragmentTimeout);
+      }
+
+      this.fragmentTimeout = setTimeout(() => {
+        const element = document.getElementById('opening-hours');
+
+        if (!element) return;
+
+        element.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center'
+        });
+
+        element.classList.remove('is-highlighted');
+
+        // Restart the animation.
+        void element.offsetWidth;
+
+        element.classList.add('is-highlighted');
+
+        if (this.highlightTimeout) {
+          clearTimeout(this.highlightTimeout);
+        }
+
+        this.highlightTimeout = setTimeout(() => {
+          element.classList.remove('is-highlighted');
+        }, 2300);
+
+      }, 300);
+    });
+  }
+}
+
+ngOnDestroy(): void {
+  this.stopSlider();
+
+  this.fragmentSubscription?.unsubscribe();
+
+  if (this.fragmentTimeout) {
+    clearTimeout(this.fragmentTimeout);
   }
 
-  ngOnDestroy(): void {
-    this.stopSlider();
+  if (this.highlightTimeout) {
+    clearTimeout(this.highlightTimeout);
   }
+}
 
   private startSlider(): void {
     this.stopSlider();

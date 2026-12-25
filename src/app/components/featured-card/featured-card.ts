@@ -17,8 +17,6 @@ export class FeaturedCard {
   @Input() oldPrice: string = '';
   @Input() newPrice: string = '';
 
-  added = false;
-
   addToOrder() {
     const numericPrice = Number(this.newPrice.replace(/[^\d.]/g, ''));
 
@@ -29,7 +27,5 @@ export class FeaturedCard {
       image: this.image
     });
 
-    this.added = true;
-    setTimeout(() => this.added = false, 1500);
   }
 }

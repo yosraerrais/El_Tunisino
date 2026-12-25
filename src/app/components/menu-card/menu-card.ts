@@ -16,8 +16,6 @@ export class MenuCard {
   @Input() price: string = '';
   @Input() image: string = '';
 
-  added = false;
-
   addToOrder() {
     const numericPrice = Number(this.price.replace(/[^\d.]/g, ''));
 
@@ -27,8 +25,5 @@ export class MenuCard {
       price: numericPrice,
       image: this.image
     });
-
-    this.added = true;
-    setTimeout(() => this.added = false, 1500);
   }
 }
